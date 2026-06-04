@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: genius-kowalevski-aaf424370f-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: genius-kowalevski-aaf424370f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

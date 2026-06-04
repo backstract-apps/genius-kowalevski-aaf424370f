@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: genius-kowalevski-aaf424370f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-dfa37d-coll-cc74cb4afe6f42eaa185f49ab22eb900/ # e.g. /infallible-naveen-... genius-kowalevski-aaf424370f/
+  scaleTargetRef:
+    name: genius-kowalevski-aaf424370f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: genius-kowalevski-aaf424370f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
